@@ -4,7 +4,7 @@
 
 OneSend starts a job on one Git commit and rebuilds its retry on another. It runs both directions and checks the writes at a simulated receiver.
 
-[Run the example](#replay-two-commits) · [GitHub Actions](#github-actions) · [Adapter contract](docs/contract.md) · [CI evidence](https://github.com/svsd-0001/onesend-deploy/actions/workflows/ci.yml) · [Русский](README.ru.md)
+[Run the example](#replay-two-commits) · [GitHub Actions](#github-actions) · [Adapter contract](docs/contract.md) · [CI evidence](https://github.com/svsd-0001/onesend-deploy/actions/runs/52864999386) · [Русский](README.ru.md)
 
 [![Lost reply with a new key prefix. Both single versions write once. Deploy and rollback write twice despite status 200.](docs/rollout.svg)](examples/key_change.py)
 
@@ -61,7 +61,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - uses: svsd-0001/onesend-deploy@main
+      - uses: svsd-0001/onesend-deploy@5f15c86883dad9117b48e5c120896ed2fd07a738
         id: retry
         with:
           adapter: tests/receipt.py
@@ -73,7 +73,7 @@ jobs:
           retention-days: 7
 ```
 
-The action reads the PR base and head SHAs. On a branch push it reads the previous and current tip. For manual runs pass `base` and `head` explicitly. A missing commit or identical pair is an error.
+The [consumer workflow](.github/workflows/consumer.yml) runs the pinned action and verifies both SHAs against the PR event. The action reads the PR base and head SHAs. On a branch push it reads the previous and current tip. For manual runs pass `base` and `head` explicitly. A missing commit or identical pair is an error.
 
 ## Connect your request builder
 
