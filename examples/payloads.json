@@ -1,0 +1,4 @@
+[
+  {"to": "buyer@example.invalid", "text": "Order 42"},
+  {"to": "buyer@example.invalid", "text": "Заказ 43", "items": [1, 2]}
+]
