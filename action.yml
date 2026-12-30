@@ -1,0 +1,60 @@
+name: OneSend Deploy
+description: Replay a timed-out request across two commits. Check rollout, rollback and both controls.
+author: SV#SD
+branding:
+  icon: repeat
+  color: red
+inputs:
+  base:
+    description: Base commit. Defaults to the PR base or the previous push tip.
+    required: false
+    default: ${{ github.event.pull_request.base.sha || github.event.before }}
+  head:
+    description: Head commit. Defaults to the PR head or the pushed commit.
+    required: false
+    default: ${{ github.event.pull_request.head.sha || github.event.after || github.sha }}
+  adapter:
+    description: Python or Node adapter path relative to scope, present in both commits.
+    required: true
+  scope:
+    description: Tracked directory to export in both revisions.
+    default: '.'
+  payloads:
+    description: Optional local JSON file with 1 to 32 synthetic input objects.
+    default: ''
+  timeout:
+    description: Time limit in seconds per adapter process.
+    default: '15'
+outputs:
+  verdict:
+    description: pass, fail or error.
+    value: ${{ steps.compare.outputs.verdict }}
+  base-sha:
+    description: Resolved base commit.
+    value: ${{ steps.compare.outputs.base-sha }}
+  head-sha:
+    description: Resolved head commit.
+    value: ${{ steps.compare.outputs.head-sha }}
+  total:
+    description: Number of replay cases.
+    value: ${{ steps.compare.outputs.total }}
+  failed:
+    description: Cases that violated the contract.
+    value: ${{ steps.compare.outputs.failed }}
+  report-dir:
+    description: Temporary folder with report.json, summary.md and report.html on a completed comparison.
+    value: ${{ steps.compare.outputs.report-dir }}
+runs:
+  using: composite
+  steps:
+    - name: Replay both commits
+      id: compare
+      shell: bash
+      env:
+        OSD_BASE: ${{ inputs.base }}
+        OSD_HEAD: ${{ inputs.head }}
+        OSD_ADAPTER: ${{ inputs.adapter }}
+        OSD_SCOPE: ${{ inputs.scope }}
+        OSD_PAYLOADS: ${{ inputs.payloads }}
+        OSD_TIMEOUT: ${{ inputs.timeout }}
+      run: python3 -IB "$GITHUB_ACTION_PATH/action.py"

@@ -6,4 +6,4 @@ def prepare(intent, payload):
 
 
 def request(job):
-    return {"key": "receipt/" + job["id"], "body": job["payload"]}
+    return {"key": "shop/receipt/" + job["id"], "body": job["payload"]}

@@ -2,7 +2,7 @@
 
 
 def prepare(intent, payload):
-    return {"envelope": {"key": f"receipt/{intent}", "body": payload}}
+    return {"envelope": {"key": f"shop/receipt/{intent}", "body": payload}}
 
 
 def request(job):

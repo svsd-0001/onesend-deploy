@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "onesend-deploy"
+version = "1.0.0"
+description = "Test retry compatibility between two Git commits."
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = []
+
+[project.scripts]
+onesend-deploy = "onesend_deploy.cli:main"
+
+[project.urls]
+Source = "https://github.com/svsd-0001/onesend-deploy"
+Issues = "https://github.com/svsd-0001/onesend-deploy/issues"
+
+[tool.setuptools]
+packages = ["onesend_deploy"]
+
+[tool.setuptools.package-data]
+onesend_deploy = ["_worker.mjs"]
