@@ -2,7 +2,8 @@
 
 
 def prepare(intent, payload):
-    return {"envelope": {"key": f"shop/receipt/{intent}", "body": payload}}
+    message = {"subject": "Order received", **payload}
+    return {"envelope": {"key": f"shop/receipt/{intent}", "body": message}}
 
 
 def request(job):
