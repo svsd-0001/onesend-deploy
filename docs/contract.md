@@ -23,7 +23,9 @@ The receiver replays a receipt for the same key and JSON body, accepts a distinc
 
 `prepare(intent, payload)` returns a JSON object representing the durable job. `request(job)` returns exactly `{"key": "…", "body": {...}}`. Both functions must be deterministic and side-effect free. Include every meaningful request field in the body. Keep timestamps and generated IDs stable across a retry by preserving them with the job. Use strings for large identifiers.
 
-Python files expose two synchronous functions. JavaScript files export them by name or as a default object. Async functions are supported in Node. Keep each adapter and all local imports inside the selected scope. The Python worker adds the adapter directory and scope root to its import path. Both versions use the same installed runtime dependencies. OneSend does not run installation scripts for either commit.
+Python files expose two synchronous functions. JavaScript files export them by name or as a default object. Async functions are supported in Node. Keep each adapter and all local imports inside the selected scope. The Python worker searches the adapter directory, scope root and its `src/` directory before installed packages. Use a clean environment with only shared dependencies. An installed or editable copy of your own app can mask an import missing in one revision.
+
+Node resolves imports from the snapshot. Untracked `node_modules` in your checkout will be absent. Use self-contained modules or a committed bundle. OneSend does not run installation scripts for either commit.
 
 Each process gets a fresh copy of the scoped tree. Cases are batched within a process. For independent process state per input, use one input per invocation. Both fault positions use the same request pair. No actual network failure is injected. Response handling, queue scheduling, overlapping attempts, provider expiration, message eligibility and delivery require separate tests.
 

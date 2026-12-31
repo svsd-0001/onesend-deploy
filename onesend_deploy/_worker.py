@@ -21,7 +21,12 @@ def validate(obj):
 
 def main():
     adapter = Path(sys.argv[1]).resolve()
-    sys.path[:0] = [str(adapter.parent), str(Path.cwd())]
+    root = Path.cwd()
+    paths = [adapter.parent, root]
+    # Prefer this revision's src layout over any installed copy.
+    if (root / "src").is_dir():
+        paths.append(root / "src")
+    sys.path[:0] = [str(path) for path in dict.fromkeys(paths)]
     with contextlib.redirect_stdout(sys.stderr):
         module = runpy.run_path(str(adapter))
         prepare, request = module["prepare"], module["request"]

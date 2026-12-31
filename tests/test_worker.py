@@ -57,6 +57,19 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(self.invoke(name, [{"resume": result["job"]}]), [expected])
         self.assertFalse((self.root / "seen").exists())
 
+    def test_src_import_uses_the_current_snapshot(self):
+        self.write("checks/adapter.py", """
+            from onesend_fixture import PREFIX
+            def prepare(intent, payload):
+                return {"id": intent}
+            def request(job):
+                return {"key": PREFIX + job["id"], "body": {}}
+        """)
+        for prefix in ("old/", "new/"):
+            self.write("src/onesend_fixture/__init__.py", f"PREFIX = {prefix!r}")
+            row, = self.invoke("checks/adapter.py", [{"resume": {"id": "42"}}])
+            self.assertEqual(row["key"], prefix + "42")
+
     def test_mutable_requests_cannot_rewrite_jobs_or_earlier_results(self):
         self.write("adapter.py", """
             response = {}
