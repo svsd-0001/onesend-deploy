@@ -1,0 +1,5 @@
+include README.md README.ru.md action.py action.yml
+recursive-include docs *.md *.svg
+recursive-include examples *.py *.mjs *.json
+recursive-include tests *.py
+include .github/workflows/*.yml

@@ -61,7 +61,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - uses: svsd-0001/onesend-deploy@5f15c86883dad9117b48e5c120896ed2fd07a738
+      - uses: svsd-0001/onesend-deploy@15c649ff31c8fee253631a3a794c97ba8522c1c9
         id: retry
         with:
           adapter: tests/receipt.py

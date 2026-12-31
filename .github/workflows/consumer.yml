@@ -18,7 +18,7 @@ jobs:
           python-version: '3.12'
       - name: Run the published action without overriding base or head
         id: retry
-        uses: svsd-0001/onesend-deploy@5f15c86883dad9117b48e5c120896ed2fd07a738
+        uses: svsd-0001/onesend-deploy@15c649ff31c8fee253631a3a794c97ba8522c1c9
         with:
           adapter: examples/receipt.py
           payloads: examples/payloads.json
